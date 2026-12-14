@@ -37,7 +37,11 @@ fun parseAnyTLS(url: String): AnyTLSBean {
         link.queryParameter("sni")?.also {
             sni = it
         }
-        link.queryParameter("insecure")?.takeIf { it == "1" }?.also {
+        (link.queryParameter("allowInsecure")
+            ?: link.queryParameter("allow_insecure")
+            ?: link.queryParameter("allow-insecure")
+            ?: link.queryParameter("skip-cert-verify")
+            ?: link.queryParameter("insecure"))?.takeIf { it == "1" || it.equals("true", ignoreCase = true) }?.also {
             allowInsecure = true
         }
         if (link.queryParameter("security") == "reality") {

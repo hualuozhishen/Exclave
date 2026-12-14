@@ -202,6 +202,16 @@ fun parseV2Ray(link: String): StandardV2RayBean {
                     bean.allowInsecure = true // non-standard
                 }
             }
+            url.queryParameter("allow-insecure")?.let {
+                if (it == "1" || it == "true") {
+                    bean.allowInsecure = true // non-standard
+                }
+            }
+            url.queryParameter("skip-cert-verify")?.let {
+                if (it == "1" || it == "true") {
+                    bean.allowInsecure = true // non-standard
+                }
+            }
             url.queryParameter("pcs")?.takeIf { it.isNotEmpty() }?.let { pcs ->
                 val hashes = pcs.split(",")
                     .mapNotNull { it.trim().ifEmpty { null }?.replace(":", "") }

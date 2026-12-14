@@ -129,8 +129,11 @@ fun parseTuic(server: String): AbstractBean {
             ?.takeIf { it == "1" || it == "true" }?.let {
                 zeroRTTHandshake = true
             }
-        (link.queryParameter("allow_insecure") ?: link.queryParameter("allow-insecure") ?:
-        link.queryParameter("insecure") ?: link.queryParameter("allowInsecure"))
+        (link.queryParameter("allowInsecure")
+            ?: link.queryParameter("allow_insecure")
+            ?: link.queryParameter("allow-insecure")
+            ?: link.queryParameter("skip-cert-verify")
+            ?: link.queryParameter("insecure"))
             ?.takeIf { it == "1" || it == "true" }?.let {
             allowInsecure = true
         }
